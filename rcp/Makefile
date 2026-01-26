@@ -4,6 +4,7 @@
 PACKAGE=rcmds
 PROG=	rcp
 SRCS=	rcp.c util.c
+CFLAGS+=-DPREFIX="\"${PREFIX}\""
 
 PACKAGE=rcmds
 

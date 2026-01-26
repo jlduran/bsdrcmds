@@ -74,6 +74,12 @@ __FBSDID("$FreeBSD: head/usr.bin/rsh/rsh.c 324212 2017-10-02 16:33:04Z eugen $")
 #include <string.h>
 #include <unistd.h>
 
+#ifndef	PREFIX
+#define	PREFIX	"/usr/local"
+#endif	/* PREFIX */
+
+#define	PATH_RLOGIN PREFIX "/bin/rlogin"
+
 /*
  * rsh - remote shell
  */
@@ -167,8 +173,8 @@ main(int argc, char *argv[])
 	if (!argv[optind]) {
 		if (asrsh)
 			*argv = rlogin;
-		execv(_PATH_RLOGIN, argv);
-		err(1, "can't exec %s", _PATH_RLOGIN);
+		execv(PATH_RLOGIN, argv);
+		err(1, "can't exec %s", PATH_RLOGIN);
 	}
 
 	argc -= optind;

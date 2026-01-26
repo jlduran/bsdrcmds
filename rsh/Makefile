@@ -2,7 +2,7 @@
 # $FreeBSD: head/usr.bin/rsh/Makefile 315170 2017-03-12 18:58:44Z imp $
 
 PROG=	rsh
-#CFLAGS+=-I${SRCTOP}/libexec/rlogind
+CFLAGS+=-DPREFIX="\"${PREFIX}\""
 
 PACKAGE=rcmds
 

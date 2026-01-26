@@ -74,6 +74,12 @@ __FBSDID("$FreeBSD: head/bin/rcp/rcp.c 314436 2017-02-28 23:42:47Z imp $");
 
 #include "extern.h"
 
+#ifndef	PREFIX
+#define	PREFIX	"/usr/local"
+#endif	/* PREFIX */
+
+#define	PATH_RSH PREFIX "/bin/rsh"
+
 #define	OPTIONS "46dfprt"
 
 static struct passwd *pwd;
@@ -246,14 +252,14 @@ toremote(char *targ, int argc, char *argv[])
 				}
 				if (asprintf(&bp, 
 				    "%s %s -l %s -n %s %s '%s%s%s:%s'",
-				    _PATH_RSH, host, suser, cmd, src,
+				    PATH_RSH, host, suser, cmd, src,
 				    tuser ? tuser : "", tuser ? "@" : "",
 				    thost, targ) == -1)
 					err(1, "asprintf");
 			} else
 				if (asprintf(&bp,
 				    "exec %s %s -n %s %s '%s%s%s:%s'",
-				    _PATH_RSH, argv[i], cmd, src,
+				    PATH_RSH, argv[i], cmd, src,
 				    tuser ? tuser : "", tuser ? "@" : "",
 				    thost, targ) == -1)
 					err(1, "asprintf");
