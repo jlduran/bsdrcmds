@@ -351,7 +351,7 @@ protocol(int f, int p)
 {
 	char pibuf[1024+1], fibuf[1024], *pbp = NULL, *fbp = NULL;
 	int pcc = 0, fcc = 0;
-	int cc, nfd, n;
+	int cc, n;
 	char cntl;
 
 	/*
@@ -361,10 +361,6 @@ protocol(int f, int p)
 	 */
 	(void) signal(SIGTTOU, SIG_IGN);
 	send(f, oobdata, 1, MSG_OOB);	/* indicate new rlogin */
-	if (f > p)
-		nfd = f + 1;
-	else
-		nfd = p + 1;
 	for (;;) {
 		struct pollfd set[2];
 
