@@ -13,9 +13,9 @@ BINDIR?=${PREFIX}/sbin
 CFLAGS+= -DINET6
 .endif
 
-.ifdef USE_LIBBLACKLIST
-CFLAGS+=	-DUSE_BLACKLIST
-LDADD+=		-lblacklist
+.ifdef USE_LIBBLOCKLIST
+CFLAGS+=	-DUSE_BLOCKLIST
+LDADD+=		-lblocklist
 .endif
 
 .include <bsd.prog.mk>
